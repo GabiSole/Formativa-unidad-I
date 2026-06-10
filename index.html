@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividades Lúdicas · Semana 1 · Herramientas para la Comunicación Social · IACC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-principal: #00703C;
+    --verde-oscuro: #005C30;
+    --verde-claro: #009A4E;
+    --verde-lima: #78BE20;
+    --verde-lima-oscuro: #3B6D11;
+    --verde-lima-profundo: #2A4E0A;
+    --blanco: #FFFFFF;
+    --gris-claro: #F5F7F5;
+    --gris-medio: #E8EDE8;
+    --gris-texto: #2D2D2D;
+    --gris-suave: #6B7B6B;
+    --amarillo-feedback: #FFF8E1;
+    --verde-feedback: #E8F5E9;
+    --rojo-feedback: #FFEBEE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gris-claro);
+    color: var(--gris-texto);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--verde-oscuro);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .logo-mark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--blanco);
+    letter-spacing: -0.5px;
+  }
+  .logo-mark span {
+    color: var(--verde-lima);
+  }
+  .header-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.4;
+  }
+  .header-title strong {
+    display: block;
+    color: var(--blanco);
+    font-size: 0.88rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-lima-oscuro) 100%);
+    padding: 48px 32px 40px;
+    text-align: center;
+    color: var(--blanco);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 20px;
+  }
+  .badge-count {
+    display: inline-block;
+    background: var(--verde-lima);
+    color: var(--verde-lima-profundo);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── NAV STICKY ── */
+  .nav-sticky {
+    background: var(--blanco);
+    border-bottom: 3px solid var(--verde-lima);
+    padding: 10px 20px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: sticky;
+    top: 62px;
+    z-index: 90;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .nav-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    background: var(--gris-claro);
+    color: var(--verde-oscuro);
+    border: 1.5px solid var(--gris-medio);
+    border-radius: 20px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--verde-principal);
+    color: var(--blanco);
+    border-color: var(--verde-principal);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ── ACTIVITY CARD ── */
+  .activity {
+    background: var(--blanco);
+    border-radius: 16px;
+    margin-bottom: 36px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,112,60,0.08);
+    scroll-margin-top: 130px;
+  }
+  .activity-header {
+    background: linear-gradient(90deg, var(--verde-principal), var(--verde-claro));
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .act-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: rgba(255,255,255,0.35);
+    min-width: 36px;
+  }
+  .act-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blanco);
+    margin-bottom: 2px;
+  }
+  .act-info p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .act-icon {
+    margin-left: auto;
+    font-size: 1.8rem;
+  }
+  .activity-body {
+    padding: 24px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--verde-principal);
+    color: var(--blanco);
+  }
+  .btn-primary:hover { background: var(--verde-oscuro); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--gris-medio);
+    color: var(--verde-oscuro);
+  }
+  .btn-secondary:hover { background: var(--verde-lima); color: var(--verde-lima-profundo); }
+  .btn-sm {
+    font-size: 0.78rem;
+    padding: 7px 16px;
+  }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback.correcto {
+    background: var(--verde-feedback);
+    border-left: 4px solid var(--verde-lima);
+    color: var(--verde-lima-profundo);
+  }
+  .feedback.incorrecto {
+    background: var(--rojo-feedback);
+    border-left: 4px solid #E57373;
+    color: #B71C1C;
+  }
+  .feedback.info {
+    background: var(--amarillo-feedback);
+    border-left: 4px solid #FFC107;
+    color: #5D4037;
+  }
+
+  /* ── SCORE ── */
+  .score-display {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--verde-oscuro);
+    margin-top: 12px;
+  }
+
+  /* ══════════════════════════════════════
+     1. RULETA DE CONCEPTOS
+  ══════════════════════════════════════ */
+  .ruleta-container {
+    text-align: center;
+  }
+  .ruleta-wheel {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--verde-principal) 0deg 60deg,
+      var(--verde-lima) 60deg 120deg,
+      var(--verde-oscuro) 120deg 180deg,
+      var(--verde-claro) 180deg 240deg,
+      var(--verde-lima-oscuro) 240deg 300deg,
+      var(--verde-lima-profundo) 300deg 360deg
+    );
+    margin: 0 auto 20px;
+    position: relative;
+    transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,112,60,0.3);
+  }
+  .ruleta-center {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  .ruleta-arrow {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .ruleta-result {
+    background: var(--gris-claro);
+    border: 2px solid var(--verde-lima);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--gris-texto);
+  }
+  .ruleta-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--verde-principal);
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     2. VERDADERO / FALSO
+  ══════════════════════════════════════ */
+  .vf-card {
+    background: var(--gris-claro);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .vf-pregunta {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .vf-btns {
+    display: flex;
+    gap: 10px;
+  }
+  .vf-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .vf-v { border-color: var(--verde-principal); color: var(--verde-principal); background: transparent; }
+  .vf-f { border-color: #E57373; color: #E57373; background: transparent; }
+  .vf-v:hover { background: var(--verde-principal); color: var(--blanco); }
+  .vf-f:hover { background: #E57373; color: var(--blanco); }
+  .vf-v.selected { background: var(--verde-principal); color: var(--blanco); }
+  .vf-f.selected { background: #E57373; color: var(--blanco); }
+  .vf-v.correcto-btn { background: var(--verde-principal); color: var(--blanco); }
+  .vf-f.correcto-btn { background: #E57373; color: var(--blanco); }
+
+  /* ══════════════════════════════════════
+     3. CLASIFICACIÓN (DRAG & DROP)
+  ══════════════════════════════════════ */
+  .clasificacion-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .drag-pool {
+    background: var(--gris-claro);
+    border-radius: 12px;
+    padding: 14px;
+    min-height: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-content: flex-start;
+  }
+  .drop-zone {
+    background: var(--gris-claro);
+    border: 2px dashed var(--gris-suave);
+    border-radius: 12px;
+    padding: 14px;
+    min-height: 120px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .drop-zone.over {
+    border-color: var(--verde-lima);
+    background: rgba(120,190,32,0.08);
+  }
+  .drop-zone h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .drag-item {
+    background: var(--verde-principal);
+    color: var(--blanco);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: grab;
+    user-select: none;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .drag-item:active { cursor: grabbing; transform: scale(1.05); }
+  .drag-item.dragging { opacity: 0.5; }
+
+  /* ══════════════════════════════════════
+     4. SOPA DE LETRAS
+  ══════════════════════════════════════ */
+  .sopa-grid {
+    display: inline-grid;
+    gap: 2px;
+    margin: 0 auto 16px;
+    display: block;
+    overflow-x: auto;
+  }
+  .sopa-row {
+    display: flex;
+    gap: 2px;
+  }
+  .sopa-cell {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 5px;
+    background: var(--gris-claro);
+    color: var(--gris-texto);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+    border: 1.5px solid var(--gris-medio);
+  }
+  .sopa-cell:hover { background: rgba(120,190,32,0.25); }
+  .sopa-cell.selected { background: var(--verde-lima); color: var(--verde-lima-profundo); border-color: var(--verde-lima); }
+  .sopa-cell.found { background: var(--verde-principal); color: var(--blanco); border-color: var(--verde-oscuro); }
+  .palabras-buscar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .palabra-tag {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--gris-medio);
+    color: var(--verde-oscuro);
+    transition: all 0.2s;
+  }
+  .palabra-tag.encontrada {
+    background: var(--verde-principal);
+    color: var(--blanco);
+    text-decoration: line-through;
+  }
+
+  /* ══════════════════════════════════════
+     5. COMPLETAR ORACIÓN
+  ══════════════════════════════════════ */
+  .completar-item {
+    background: var(--gris-claro);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .completar-texto {
+    font-size: 0.95rem;
+    line-height: 2;
+    margin-bottom: 10px;
+  }
+  .completar-input {
+    border: 2px solid var(--gris-medio);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+    background: var(--blanco);
+    width: 160px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .completar-input:focus { border-color: var(--verde-lima); }
+  .completar-input.correcto { border-color: var(--verde-principal); background: var(--verde-feedback); }
+  .completar-input.incorrecto { border-color: #E57373; background: var(--rojo-feedback); }
+
+  /* ══════════════════════════════════════
+     6. MEMORIA
+  ══════════════════════════════════════ */
+  .memoria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .mem-card {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+  }
+  .mem-card.flipped { transform: rotateY(180deg); }
+  .mem-card.matched { transform: rotateY(180deg); pointer-events: none; }
+  .mem-front, .mem-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .mem-front {
+    background: linear-gradient(135deg, var(--verde-principal), var(--verde-lima-oscuro));
+    color: var(--blanco);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
+  .mem-back {
+    background: var(--blanco);
+    border: 2px solid var(--verde-lima);
+    color: var(--gris-texto);
+    transform: rotateY(180deg);
+    font-size: 0.68rem;
+  }
+  .mem-card.matched .mem-back {
+    background: var(--verde-feedback);
+    border-color: var(--verde-principal);
+  }
+  .memoria-stats {
+    font-size: 0.85rem;
+    color: var(--gris-suave);
+    margin-bottom: 12px;
+  }
+
+  /* ══════════════════════════════════════
+     7. ORDENAR PASOS
+  ══════════════════════════════════════ */
+  .pasos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .paso-item {
+    background: var(--gris-claro);
+    border: 2px solid var(--gris-medio);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .paso-item:hover { border-color: var(--verde-lima); background: rgba(120,190,32,0.06); }
+  .paso-item.dragging-step { opacity: 0.4; }
+  .paso-item.drag-over-step { border-color: var(--verde-principal); background: rgba(0,112,60,0.06); }
+  .paso-handle {
+    color: var(--gris-suave);
+    font-size: 1rem;
+    cursor: grab;
+  }
+  .paso-num {
+    background: var(--verde-principal);
+    color: var(--blanco);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .paso-item.correcto-step { border-color: var(--verde-principal); background: var(--verde-feedback); }
+  .paso-item.incorrecto-step { border-color: #E57373; background: var(--rojo-feedback); }
+
+  /* ══════════════════════════════════════
+     8. AHORCADO
+  ══════════════════════════════════════ */
+  .ahorcado-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .ahorcado-svg-wrap { text-align: center; }
+  .ahorcado-info { flex: 1; }
+  .ahorcado-pista {
+    font-size: 0.82rem;
+    color: var(--gris-suave);
+    margin-bottom: 12px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .ahorcado-letras {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .letra-box {
+    width: 28px;
+    height: 34px;
+    border-bottom: 3px solid var(--verde-principal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--verde-oscuro);
+  }
+  .ahorcado-teclado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .tecla {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1.5px solid var(--gris-medio);
+    background: var(--gris-claro);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gris-texto);
+  }
+  .tecla:hover:not(:disabled) { background: var(--verde-lima); color: var(--verde-lima-profundo); border-color: var(--verde-lima); }
+  .tecla:disabled { cursor: default; }
+  .tecla.acertada { background: var(--verde-principal); color: var(--blanco); border-color: var(--verde-principal); }
+  .tecla.fallada { background: #FFCDD2; color: #C62828; border-color: #EF9A9A; text-decoration: line-through; }
+  .ahorcado-errores {
+    font-size: 0.82rem;
+    color: var(--gris-suave);
+    margin-bottom: 10px;
+  }
+  .ahorcado-msg {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 8px;
+  }
+
+  /* ══════════════════════════════════════
+     9. QUIZ CONTRARRELOJ
+  ══════════════════════════════════════ */
+  .quiz-timer-bar {
+    height: 8px;
+    background: var(--gris-medio);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .quiz-timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-lima), var(--verde-principal));
+    border-radius: 4px;
+    transition: width 1s linear;
+  }
+  .quiz-timer-fill.urgent { background: linear-gradient(90deg, #FF7043, #E53935); }
+  .quiz-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    color: var(--gris-suave);
+  }
+  .quiz-question {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: var(--gris-texto);
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .quiz-opt {
+    background: var(--gris-claro);
+    border: 2px solid var(--gris-medio);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+    line-height: 1.4;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--verde-lima); background: rgba(120,190,32,0.08); }
+  .quiz-opt.correcto { border-color: var(--verde-principal); background: var(--verde-feedback); color: var(--verde-lima-profundo); }
+  .quiz-opt.incorrecto { border-color: #E57373; background: var(--rojo-feedback); color: #B71C1C; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-progress {
+    font-size: 0.78rem;
+    color: var(--gris-suave);
+    margin-bottom: 4px;
+  }
+  .quiz-score-final {
+    text-align: center;
+    padding: 24px;
+    background: var(--gris-claro);
+    border-radius: 12px;
+  }
+  .quiz-score-final .big-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    color: var(--verde-principal);
+    display: block;
+  }
+  .quiz-score-final p {
+    font-size: 0.9rem;
+    color: var(--gris-suave);
+    margin-bottom: 16px;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--verde-oscuro);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.75rem;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .clasificacion-wrapper { grid-template-columns: 1fr; }
+    .ahorcado-layout { grid-template-columns: 1fr; }
+    .memoria-grid { grid-template-columns: repeat(3, 1fr); }
+    .sopa-cell { width: 26px; height: 26px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-mark">ia<span>cc</span></div>
+  <div class="header-title">
+    <strong>Herramientas para la Comunicación Social</strong>
+    Instituto Profesional IACC · Semana 1
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Actividades Lúdicas Interactivas</h1>
+  <p>Semana 1 · Fundamentos de la Comunicación Efectiva y la Empatía</p>
+  <span class="badge-count">9 actividades</span>
+</div>
+
+<!-- NAV -->
+<nav class="nav-sticky" id="navBar">
+  <button class="nav-btn" onclick="scrollToAct('act1')">1 · Ruleta</button>
+  <button class="nav-btn" onclick="scrollToAct('act2')">2 · V/F</button>
+  <button class="nav-btn" onclick="scrollToAct('act3')">3 · Clasificación</button>
+  <button class="nav-btn" onclick="scrollToAct('act4')">4 · Sopa</button>
+  <button class="nav-btn" onclick="scrollToAct('act5')">5 · Completar</button>
+  <button class="nav-btn" onclick="scrollToAct('act6')">6 · Memoria</button>
+  <button class="nav-btn" onclick="scrollToAct('act7')">7 · Ordenar</button>
+  <button class="nav-btn" onclick="scrollToAct('act8')">8 · Ahorcado</button>
+  <button class="nav-btn" onclick="scrollToAct('act9')">9 · Quiz ⏱</button>
+</nav>
+
+<main class="main">
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 1 · RULETA DE CONCEPTOS
+══════════════════════════════════════ -->
+<section class="activity" id="act1">
+  <div class="activity-header">
+    <div class="act-num">01</div>
+    <div class="act-info">
+      <h2>Ruleta de Conceptos</h2>
+      <p>Gira la ruleta y revisa la definición del concepto</p>
+    </div>
+    <div class="act-icon">🎡</div>
+  </div>
+  <div class="activity-body">
+    <div class="ruleta-container">
+      <span class="ruleta-arrow">▼</span>
+      <div class="ruleta-wheel" id="ruletaWheel" onclick="girarRuleta()">
+        <div class="ruleta-center">🎯</div>
+      </div>
+      <div class="ruleta-result" id="ruletaResult">
+        <div>
+          <p style="color:var(--gris-suave); font-size:0.88rem;">Haz clic en la ruleta para girar y descubrir un concepto clave de la comunicación efectiva.</p>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" style="margin-top:14px;" onclick="girarRuleta()">🔄 Girar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 2 · VERDADERO / FALSO
+══════════════════════════════════════ -->
+<section class="activity" id="act2">
+  <div class="activity-header">
+    <div class="act-num">02</div>
+    <div class="act-info">
+      <h2>Verdadero o Falso</h2>
+      <p>Evalúa si las afirmaciones sobre comunicación son correctas</p>
+    </div>
+    <div class="act-icon">⚖️</div>
+  </div>
+  <div class="activity-body">
+    <div id="vfContainer"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="corregirVF()">Verificar respuestas</button>
+      <button class="btn btn-secondary" onclick="reiniciarVF()">Reiniciar</button>
+    </div>
+    <div class="feedback info" id="vfFeedback"></div>
+    <div class="score-display" id="vfScore"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 3 · CLASIFICACIÓN
+══════════════════════════════════════ -->
+<section class="activity" id="act3">
+  <div class="activity-header">
+    <div class="act-num">03</div>
+    <div class="act-info">
+      <h2>Clasificación de Barreras</h2>
+      <p>Arrastra cada situación a su tipo de barrera comunicacional</p>
+    </div>
+    <div class="act-icon">🗂️</div>
+  </div>
+  <div class="activity-body">
+    <p style="font-size:0.85rem; color:var(--gris-suave); margin-bottom:14px;">Arrastra cada situación a la categoría que corresponde: barrera física, semántica o psicosocial.</p>
+    <div style="margin-bottom:16px;">
+      <h4 style="font-family:'Syne',sans-serif; font-size:0.8rem; color:var(--verde-oscuro); margin-bottom:10px;">SITUACIONES:</h4>
+      <div class="drag-pool" id="dragPool"></div>
+    </div>
+    <div class="clasificacion-wrapper" id="dropZones">
+      <div class="drop-zone" data-categoria="fisica" ondragover="dragOver(event)" ondrop="dropItem(event)" ondragleave="dragLeave(event)">
+        <h4>🔊 Barrera Física</h4>
+      </div>
+      <div class="drop-zone" data-categoria="semantica" ondragover="dragOver(event)" ondrop="dropItem(event)" ondragleave="dragLeave(event)">
+        <h4>💬 Barrera Semántica</h4>
+      </div>
+      <div class="drop-zone" data-categoria="psicosocial" ondragover="dragOver(event)" ondrop="dropItem(event)" ondragleave="dragLeave(event)">
+        <h4>🧠 Barrera Psicosocial</h4>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="corregirClasificacion()">Verificar clasificación</button>
+    <div class="feedback info" id="clasiFeedback"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 4 · SOPA DE LETRAS
+══════════════════════════════════════ -->
+<section class="activity" id="act4">
+  <div class="activity-header">
+    <div class="act-num">04</div>
+    <div class="act-info">
+      <h2>Sopa de Letras</h2>
+      <p>Encuentra los conceptos clave de la semana</p>
+    </div>
+    <div class="act-icon">🔍</div>
+  </div>
+  <div class="activity-body">
+    <div class="palabras-buscar" id="palabrasTags"></div>
+    <div id="sopaGrid" style="overflow-x:auto;"></div>
+    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-secondary btn-sm" onclick="reiniciarSopa()">🔄 Nueva sopa</button>
+    </div>
+    <div class="score-display" id="sopaScore"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 5 · COMPLETAR ORACIÓN
+══════════════════════════════════════ -->
+<section class="activity" id="act5">
+  <div class="activity-header">
+    <div class="act-num">05</div>
+    <div class="act-info">
+      <h2>Completar la Oración</h2>
+      <p>Escribe la palabra que corresponde en cada espacio</p>
+    </div>
+    <div class="act-icon">✍️</div>
+  </div>
+  <div class="activity-body">
+    <div id="completarContainer"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="corregirCompletar()">Verificar</button>
+      <button class="btn btn-secondary" onclick="reiniciarCompletar()">Limpiar</button>
+    </div>
+    <div class="feedback info" id="completarFeedback"></div>
+    <div class="score-display" id="completarScore"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 6 · MEMORIA
+══════════════════════════════════════ -->
+<section class="activity" id="act6">
+  <div class="activity-header">
+    <div class="act-num">06</div>
+    <div class="act-info">
+      <h2>Juego de Memoria</h2>
+      <p>Encuentra los pares: concepto con su definición</p>
+    </div>
+    <div class="act-icon">🃏</div>
+  </div>
+  <div class="activity-body">
+    <div class="memoria-stats" id="memoriaStats">Encuentra los 6 pares. Haz clic en las cartas para voltearlas.</div>
+    <div class="memoria-grid" id="memoriaGrid"></div>
+    <button class="btn btn-secondary btn-sm" onclick="iniciarMemoria()">🔄 Nuevo juego</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 7 · ORDENAR PASOS
+══════════════════════════════════════ -->
+<section class="activity" id="act7">
+  <div class="activity-header">
+    <div class="act-num">07</div>
+    <div class="act-info">
+      <h2>Ordenar los Pasos</h2>
+      <p>Organiza los elementos de la presentación oral profesional</p>
+    </div>
+    <div class="act-icon">🔀</div>
+  </div>
+  <div class="activity-body">
+    <p style="font-size:0.85rem; color:var(--gris-suave); margin-bottom:14px;">Arrastra los elementos para ordenarlos correctamente según la estructura de una presentación oral profesional.</p>
+    <div class="pasos-container" id="pasosContainer"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="corregirPasos()">Verificar orden</button>
+      <button class="btn btn-secondary" onclick="reiniciarPasos()">Mezclar de nuevo</button>
+    </div>
+    <div class="feedback info" id="pasosFeedback"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 8 · AHORCADO
+══════════════════════════════════════ -->
+<section class="activity" id="act8">
+  <div class="activity-header">
+    <div class="act-num">08</div>
+    <div class="act-info">
+      <h2>Adivina el Concepto</h2>
+      <p>Descubre el término usando las pistas</p>
+    </div>
+    <div class="act-icon">💡</div>
+  </div>
+  <div class="activity-body">
+    <div class="ahorcado-layout">
+      <div class="ahorcado-svg-wrap">
+        <svg width="160" height="180" viewBox="0 0 160 180" id="ahorcadoSVG">
+          <!-- Estructura -->
+          <line x1="20" y1="170" x2="140" y2="170" stroke="#005C30" stroke-width="4" stroke-linecap="round"/>
+          <line x1="50" y1="170" x2="50" y2="20" stroke="#005C30" stroke-width="4" stroke-linecap="round"/>
+          <line x1="50" y1="20" x2="100" y2="20" stroke="#005C30" stroke-width="4" stroke-linecap="round"/>
+          <line x1="100" y1="20" x2="100" y2="40" stroke="#005C30" stroke-width="4" stroke-linecap="round"/>
+          <!-- Partes del cuerpo (id para mostrar/ocultar) -->
+          <circle id="ah-cabeza" cx="100" cy="55" r="15" stroke="#00703C" stroke-width="3" fill="none" style="display:none"/>
+          <line id="ah-cuerpo" x1="100" y1="70" x2="100" y2="120" stroke="#00703C" stroke-width="3" style="display:none"/>
+          <line id="ah-brazo-i" x1="100" y1="85" x2="75" y2="105" stroke="#00703C" stroke-width="3" style="display:none"/>
+          <line id="ah-brazo-d" x1="100" y1="85" x2="125" y2="105" stroke="#00703C" stroke-width="3" style="display:none"/>
+          <line id="ah-pierna-i" x1="100" y1="120" x2="75" y2="150" stroke="#00703C" stroke-width="3" style="display:none"/>
+          <line id="ah-pierna-d" x1="100" y1="120" x2="125" y2="150" stroke="#00703C" stroke-width="3" style="display:none"/>
+        </svg>
+      </div>
+      <div class="ahorcado-info">
+        <p class="ahorcado-pista" id="ahorcadoPista"></p>
+        <div class="ahorcado-letras" id="ahorcadoLetras"></div>
+        <div class="ahorcado-errores" id="ahorcadoErrores"></div>
+        <div class="ahorcado-teclado" id="ahorcadoTeclado"></div>
+        <div class="ahorcado-msg" id="ahorcadoMsg"></div>
+        <button class="btn btn-secondary btn-sm" onclick="nuevaWordAhorcado()" style="margin-top:10px;">➡️ Nuevo término</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+  ACTIVIDAD 9 · QUIZ CONTRARRELOJ
+══════════════════════════════════════ -->
+<section class="activity" id="act9">
+  <div class="activity-header">
+    <div class="act-num">09</div>
+    <div class="act-info">
+      <h2>Quiz Contrarreloj</h2>
+      <p>5 preguntas · 20 segundos por pregunta</p>
+    </div>
+    <div class="act-icon">⏱️</div>
+  </div>
+  <div class="activity-body" id="quizBody">
+    <div style="text-align:center; padding:20px;">
+      <p style="font-size:0.95rem; margin-bottom:20px; color:var(--gris-suave);">Responde cada pregunta antes de que se agote el tiempo. Cada respuesta correcta suma puntos.</p>
+      <button class="btn btn-primary" onclick="iniciarQuiz()">▶ Iniciar Quiz</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <strong>IACC Instituto Profesional</strong> · Herramientas para la Comunicación Social · Semana 1 · Material de uso pedagógico
+</footer>
+
+<script>
+'use strict';
+
+// ──────────────────────────────────────
+// UTILIDADES
+// ──────────────────────────────────────
+function scrollToAct(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function shuffle(arr) {
+  let a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ──────────────────────────────────────
+// ACTIVIDAD 1 · RULETA
+// ──────────────────────────────────────
+const ruletaConceptos = [
+  {
+    nombre: 'Comunicación Efectiva',
+    def: 'Logro de un entendimiento compartido que impacta en la productividad y el clima organizacional. Implica que el mensaje sea claro y respete la dignidad de la otra persona.'
+  },
+  {
+    nombre: 'Agencia Comunicacional',
+    def: 'Capacidad de utilizar herramientas comunicacionales con perspectiva crítica para desafiar barreras y sesgos, promoviendo la equidad y el compromiso social en entornos laborales (Pérez Rodríguez, 2023).'
+  },
+  {
+    nombre: 'Escucha Activa',
+    def: 'Acto de presencia y cuidado que permite que cada participante se sienta valorado y en sintonía emocional, atendiendo no solo al mensaje sino también a las ideas y sentimientos que lo acompañan.'
+  },
+  {
+    nombre: 'Empatía',
+    def: 'Capacidad de situarse en el lugar del otro y comprender su punto de vista, historia, experiencias, reacciones y sentimientos. Facilita climas de confianza y cercanía.'
+  },
+  {
+    nombre: 'Asertividad',
+    def: 'Comportamiento comunicacional situado entre la pasividad y la agresividad. Permite actuar según los propios pensamientos y en defensa de los derechos propios sin manipular ni ser manipulado/a.'
+  },
+  {
+    nombre: 'Diálogo Profesional',
+    def: 'Proceso recíproco en el que se intercambia información, se razona, se contrasta y se colabora. Requiere interés compartido, disposición para expresar posiciones y compromiso de respeto por las diferencias.'
+  }
+];
+
+let ruletaIndex = 0;
+let ruletaGirando = false;
+let ruletaGrados = 0;
+
+function girarRuleta() {
+  if (ruletaGirando) return;
+  ruletaGirando = true;
+  const vueltasExtra = (5 + Math.floor(Math.random() * 5)) * 360;
+  const segmento = Math.floor(Math.random() * ruletaConceptos.length);
+  const gradosPorSegmento = 360 / ruletaConceptos.length;
+  ruletaGrados += vueltasExtra + (segmento * gradosPorSegmento);
+  const wheel = document.getElementById('ruletaWheel');
+  wheel.style.transform = 'rotate(' + ruletaGrados + 'deg)';
+  setTimeout(function() {
+    ruletaIndex = segmento;
+    const c = ruletaConceptos[ruletaIndex];
+    document.getElementById('ruletaResult').innerHTML =
+      '<div><div class="ruleta-label">' + c.nombre + '</div><p style="font-size:0.9rem; line-height:1.6;">' + c.def + '</p></div>';
+    ruletaGirando = false;
+  }, 3100);
+}
+
+// ──────────────────────────────────────
+// ACTIVIDAD 2 · VERDADERO / FALSO
+// ──────────────────────────────────────
+const vfPreguntas = [
+  {
+    texto: 'La comunicación efectiva se limita a transmitir información de manera clara entre emisor y receptor.',
+    correcto: false,
+    explicacion: 'FALSO. La comunicación efectiva es el logro de un entendimiento compartido y también implica respetar la dignidad de la otra persona; no se reduce a la simple transmisión de información.'
+  },
+  {
+    texto: 'Las barreras psicosociales son las más difíciles de detectar porque son invisibles y están arraigadas en sesgos y estereotipos.',
+    correcto: true,
+    explicacion: 'VERDADERO. Las barreras psicosociales operan a través de prejuicios sobre quién habla, lo que las hace invisibles y difíciles de reconocer, a diferencia de las físicas o semánticas.'
+  },
+  {
+    texto: 'La asertividad implica defender los propios derechos sin manipular ni ser objeto de manipulación, basándose en el respeto propio y hacia las demás personas.',
+    correcto: true,
+    explicacion: 'VERDADERO. La asertividad se sitúa entre la pasividad y la agresividad, y permite expresar ideas con seguridad y firmeza sin dañar la dignidad de otros.'
+  },
+  {
+    texto: 'En el diálogo profesional, escuchar es menos importante que hablar porque quien habla lleva la iniciativa comunicacional.',
+    correcto: false,
+    explicacion: 'FALSO. En el diálogo, escuchar tiene la misma relevancia que hablar. La gestión de la interacción requiere respetar los turnos de habla y acoger ideas divergentes.'
+  },
+  {
+    texto: 'La técnica ECS (Emoción + Causa + Solución) es una estructura para comunicar malestares o necesidades de forma profesional.',
+    correcto: true,
+    explicacion: 'VERDADERO. La técnica ECS es una herramienta de comunicación asertiva que estructura la expresión de una necesidad o malestar en tres componentes: la emoción sentida, su causa y una propuesta de solución.'
+  }
+];
+
+function renderVF() {
+  const c = document.getElementById('vfContainer');
+  c.innerHTML = '';
+  vfPreguntas.forEach(function(p, i) {
+    c.innerHTML += '<div class="vf-card" id="vfCard' + i + '">' +
+      '<p class="vf-pregunta">' + (i + 1) + '. ' + p.texto + '</p>' +
+      '<div class="vf-btns">' +
+        '<button class="vf-btn vf-v" id="vfV' + i + '" onclick="selVF(' + i + ',true)">✓ Verdadero</button>' +
+        '<button class="vf-btn vf-f" id="vfF' + i + '" onclick="selVF(' + i + ',false)">✗ Falso</button>' +
+      '</div>' +
+      '<div class="feedback" id="vfFB' + i + '"></div>' +
+    '</div>';
+  });
+}
+
+const vfRespuestas = {};
+
+function selVF(i, val) {
+  vfRespuestas[i] = val;
+  document.getElementById('vfV' + i).classList.toggle('selected', val === true);
+  document.getElementById('vfF' + i).classList.toggle('selected', val === false);
+}
+
+function corregirVF() {
+  let aciertos = 0;
+  vfPreguntas.forEach(function(p, i) {
+    const fb = document.getElementById('vfFB' + i);
+    if (vfRespuestas[i] === undefined) {
+      fb.style.display = 'block';
+      fb.className = 'feedback info';
+      fb.textContent = 'No seleccionaste una respuesta.';
+      return;
+    }
+    fb.style.display = 'block';
+    if (vfRespuestas[i] === p.correcto) {
+      aciertos++;
+      fb.className = 'feedback correcto';
+      fb.textContent = '✓ Correcto. ' + p.explicacion;
+    } else {
+      fb.className = 'feedback incorrecto';
+      fb.textContent = '✗ Incorrecto. ' + p.explicacion;
+    }
+  });
+  const scEl = document.getElementById('vfScore');
+  scEl.textContent = '✔ Resultado: ' + aciertos + ' / ' + vfPreguntas.length + ' correctas';
+}
+
+function reiniciarVF() {
+  Object.keys(vfRespuestas).forEach(function(k) { delete vfRespuestas[k]; });
+  renderVF();
+  document.getElementById('vfFeedback').style.display = 'none';
+  document.getElementById('vfScore').textContent = '';
+}
+
+renderVF();
+
+// ──────────────────────────────────────
+// ACTIVIDAD 3 · CLASIFICACIÓN
+// ──────────────────────────────────────
+const clasiItems = [
+  { id: 'c1', texto: 'El micrófono de un trabajador en terreno genera ruido durante la videollamada y sus aportes se pierden.', cat: 'fisica' },
+  { id: 'c2', texto: 'Un manual usa tecnicismos complejos sin glosario, haciendo que las nuevas trabajadoras se sientan ajenas.', cat: 'semantica' },
+  { id: 'c3', texto: 'Una profesional joven propone una idea; el equipo no reacciona, pero la celebra cuando un ejecutivo varón la repite.', cat: 'psicosocial' },
+  { id: 'c4', texto: 'Durante una reunión híbrida, tres colaboradores se desconectan por baja cobertura y no pueden participar.', cat: 'fisica' },
+  { id: 'c5', texto: 'El expositor usa lenguaje jurídico sin explicarlo y el técnico no comprende qué cambios debe aplicar.', cat: 'semantica' },
+  { id: 'c6', texto: 'Una presentadora es interrumpida constantemente con preguntas que cuestionan su conocimiento.', cat: 'psicosocial' }
+];
+
+let draggedItem = null;
+
+function initClasificacion() {
+  const pool = document.getElementById('dragPool');
+  pool.innerHTML = '';
+  shuffle(clasiItems).forEach(function(item) {
+    const el = document.createElement('div');
+    el.className = 'drag-item';
+    el.id = item.id;
+    el.draggable = true;
+    el.textContent = item.texto;
+    el.dataset.cat = item.cat;
+    el.addEventListener('dragstart', function(e) {
+      draggedItem = el;
+      el.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', item.id);
+    });
+    el.addEventListener('dragend', function() { el.classList.remove('dragging'); });
+    pool.appendChild(el);
+  });
+  // Reset drop zones (keep headers)
+  document.querySelectorAll('.drop-zone').forEach(function(z) {
+    const header = z.querySelector('h4');
+    const clone = header.cloneNode(true);
+    z.innerHTML = '';
+    z.appendChild(clone);
+  });
+  document.getElementById('clasiFeedback').style.display = 'none';
+}
+
+function dragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('over');
+}
+function dragLeave(e) { e.currentTarget.classList.remove('over'); }
+function dropItem(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('over');
+  if (draggedItem) {
+    e.currentTarget.appendChild(draggedItem);
+    draggedItem = null;
+  }
+}
+
+function corregirClasificacion() {
+  let aciertos = 0;
+  document.querySelectorAll('.drop-zone').forEach(function(zone) {
+    const cat = zone.dataset.categoria;
+    zone.querySelectorAll('.drag-item').forEach(function(item) {
+      if (item.dataset.cat === cat) {
+        aciertos++;
+        item.style.background = 'var(--verde-lima-oscuro)';
+        item.style.border = '2px solid var(--verde-lima)';
+      } else {
+        item.style.background = '#E57373';
+      }
+    });
+  });
+  const fb = document.getElementById('clasiFeedback');
+  fb.style.display = 'block';
+  if (aciertos === clasiItems.length) {
+    fb.className = 'feedback correcto';
+    fb.textContent = '✓ ¡Excelente! Clasificaste correctamente todas las barreras comunicacionales.';
+  } else {
+    fb.className = 'feedback incorrecto';
+    fb.textContent = '✗ Hay ' + (clasiItems.length - aciertos) + ' elementos incorrectos. Recuerda: las barreras físicas son interferencias del entorno; las semánticas se relacionan con el código o lenguaje; las psicosociales provienen de sesgos y estereotipos.';
+  }
+}
+
+initClasificacion();
+
+// ──────────────────────────────────────
+// ACTIVIDAD 4 · SOPA DE LETRAS
+// ──────────────────────────────────────
+const sopaPalabras = ['EMPATIA', 'ASERTIVIDAD', 'ESCUCHA', 'DIALOGO', 'AGENCIA', 'BARRERA', 'SEMANTICA'];
+const SOPA_FILAS = 12;
+const SOPA_COLS = 14;
+
+let sopaData = { grid: [], palabrasEncontradas: [], seleccion: [], selStart: null };
+
+function generarSopa() {
+  let grid = [];
+  for (let i = 0; i < SOPA_FILAS; i++) {
+    grid.push([]);
+    for (let j = 0; j < SOPA_COLS; j++) grid[i].push({ letra: '', pertenece: [] });
+  }
+
+  const direcciones = [
+    [0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1], [-1, 1]
+  ];
+  const colocadas = [];
+
+  sopaPalabras.forEach(function(palabra) {
+    let intentos = 0;
+    let ok = false;
+    while (!ok && intentos < 200) {
+      intentos++;
+      const dir = direcciones[Math.floor(Math.random() * 4)]; // solo 4 direcciones principales
+      const fila = Math.floor(Math.random() * SOPA_FILAS);
+      const col = Math.floor(Math.random() * SOPA_COLS);
+      let fFin = fila + dir[0] * (palabra.length - 1);
+      let cFin = col + dir[1] * (palabra.length - 1);
+      if (fFin < 0 || fFin >= SOPA_FILAS || cFin < 0 || cFin >= SOPA_COLS) continue;
+      let conflicto = false;
+      for (let k = 0; k < palabra.length; k++) {
+        const cf = fila + dir[0] * k;
+        const cc = col + dir[1] * k;
+        if (grid[cf][cc].letra !== '' && grid[cf][cc].letra !== palabra[k]) { conflicto = true; break; }
+      }
+      if (conflicto) continue;
+      for (let k = 0; k < palabra.length; k++) {
+        const cf = fila + dir[0] * k;
+        const cc = col + dir[1] * k;
+        grid[cf][cc].letra = palabra[k];
+        grid[cf][cc].pertenece.push(palabra);
+      }
+      colocadas.push(palabra);
+      ok = true;
+    }
+  });
+
+  const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (let i = 0; i < SOPA_FILAS; i++) {
+    for (let j = 0; j < SOPA_COLS; j++) {
+      if (!grid[i][j].letra) grid[i][j].letra = letras[Math.floor(Math.random() * letras.length)];
+    }
+  }
+  return grid;
+}
+
+function renderSopa() {
+  const grid = sopaData.grid;
+  const container = document.getElementById('sopaGrid');
+  container.innerHTML = '';
+  for (let i = 0; i < SOPA_FILAS; i++) {
+    const row = document.createElement('div');
+    row.className = 'sopa-row';
+    for (let j = 0; j < SOPA_COLS; j++) {
+      const cell = document.createElement('div');
+      cell.className = 'sopa-cell';
+      cell.textContent = grid[i][j].letra;
+      cell.dataset.f = i;
+      cell.dataset.c = j;
+      const isFound = grid[i][j].pertenece.some(function(p) { return sopaData.palabrasEncontradas.includes(p); });
+      if (isFound) cell.classList.add('found');
+      cell.addEventListener('click', function() { sopaClick(i, j); });
+      row.appendChild(cell);
+    }
+    container.appendChild(row);
+  }
+  // Tags
+  const tags = document.getElementById('palabrasTags');
+  tags.innerHTML = '';
+  sopaPalabras.forEach(function(p) {
+    const t = document.createElement('span');
+    t.className = 'palabra-tag' + (sopaData.palabrasEncontradas.includes(p) ? ' encontrada' : '');
+    t.textContent = p;
+    tags.appendChild(t);
+  });
+  document.getElementById('sopaScore').textContent = sopaData.palabrasEncontradas.length + ' / ' + sopaPalabras.length + ' palabras encontradas';
+}
+
+function sopaClick(f, c) {
+  const grid = sopaData.grid;
+  if (!sopaData.selStart) {
+    sopaData.selStart = { f, c };
+    sopaData.seleccion = [{ f, c }];
+    document.querySelector('.sopa-cell[data-f="' + f + '"][data-c="' + c + '"]').classList.add('selected');
+  } else {
+    const sf = sopaData.selStart.f;
+    const sc = sopaData.selStart.c;
+    const df = f - sf;
+    const dc = c - sc;
+    const len = Math.max(Math.abs(df), Math.abs(dc)) + 1;
+    const df1 = df === 0 ? 0 : (df > 0 ? 1 : -1);
+    const dc1 = dc === 0 ? 0 : (dc > 0 ? 1 : -1);
+    if ((df === 0 || dc === 0 || Math.abs(df) === Math.abs(dc))) {
+      let palabra = '';
+      let celdas = [];
+      for (let k = 0; k < len; k++) {
+        const cf = sf + df1 * k;
+        const cc = sc + dc1 * k;
+        if (cf >= 0 && cf < SOPA_FILAS && cc >= 0 && cc < SOPA_COLS) {
+          palabra += grid[cf][cc].letra;
+          celdas.push({ f: cf, c: cc });
+        }
+      }
+      if (sopaPalabras.includes(palabra) && !sopaData.palabrasEncontradas.includes(palabra)) {
+        sopaData.palabrasEncontradas.push(palabra);
+        celdas.forEach(function(pos) {
+          grid[pos.f][pos.c].pertenece.push(palabra);
+        });
+      }
+    }
+    // Limpiar selección visual
+    document.querySelectorAll('.sopa-cell.selected').forEach(function(el) { el.classList.remove('selected'); });
+    sopaData.selStart = null;
+    sopaData.seleccion = [];
+    renderSopa();
+  }
+}
+
+function reiniciarSopa() {
+  sopaData = { grid: generarSopa(), palabrasEncontradas: [], seleccion: [], selStart: null };
+  renderSopa();
+}
+
+reiniciarSopa();
+
+// ──────────────────────────────────────
+// ACTIVIDAD 5 · COMPLETAR ORACIÓN
+// ──────────────────────────────────────
+const completarItems = [
+  {
+    antes: 'La comunicación ética implica rechazar la reproducción de la violencia simbólica que invisibiliza a determinados grupos sociales, según la antropóloga',
+    respuesta: 'Segato',
+    despues: '(2016).',
+    pista: '(apellido de la antropóloga citada)'
+  },
+  {
+    antes: 'La escucha activa debe orientarse hacia la',
+    respuesta: 'justicia epistémica',
+    despues: ': reconocer a cada persona como agente capaz de generar conocimiento válido.',
+    pista: '(concepto de Miranda Fricker, 2007)'
+  },
+  {
+    antes: 'La asertividad es un comportamiento comunicacional situado en el punto intermedio entre la pasividad y la',
+    respuesta: 'agresividad',
+    despues: '.',
+    pista: '(actitud opuesta a la pasividad)'
+  },
+  {
+    antes: 'Para comunicar malestares de forma profesional, la técnica',
+    respuesta: 'ECS',
+    despues: 'integra Emoción, Causa y Solución como estructura efectiva.',
+    pista: '(sigla de la técnica de comunicación asertiva)'
+  },
+  {
+    antes: 'En la presentación oral profesional, el',
+    respuesta: 'cierre',
+    despues: 'consiste en sintetizar los argumentos y proyectar el mensaje final.',
+    pista: '(tercera etapa de la estructura de la presentación)'
+  }
+];
+
+function renderCompletar() {
+  const c = document.getElementById('completarContainer');
+  c.innerHTML = '';
+  completarItems.forEach(function(item, i) {
+    c.innerHTML += '<div class="completar-item">' +
+      '<div class="completar-texto">' +
+        (i + 1) + '. ' + item.antes + ' ' +
+        '<input type="text" class="completar-input" id="comp' + i + '" placeholder="' + item.pista + '" />' +
+        ' ' + item.despues +
+      '</div>' +
+    '</div>';
+  });
+}
+
+function corregirCompletar() {
+  let aciertos = 0;
+  completarItems.forEach(function(item, i) {
+    const input = document.getElementById('comp' + i);
+    const val = input.value.trim().toLowerCase();
+    const correcto = item.respuesta.toLowerCase();
+    if (val === correcto || correcto.split(' ').some(function(w) { return val.includes(w) && w.length > 3; })) {
+      input.classList.add('correcto');
+      input.classList.remove('incorrecto');
+      aciertos++;
+    } else {
+      input.classList.add('incorrecto');
+      input.classList.remove('correcto');
+    }
+  });
+  const fb = document.getElementById('completarFeedback');
+  fb.style.display = 'block';
+  if (aciertos === completarItems.length) {
+    fb.className = 'feedback correcto';
+    fb.textContent = '✓ ¡Perfecto! Completaste correctamente todas las oraciones.';
+  } else {
+    fb.className = 'feedback incorrecto';
+    fb.textContent = '✗ Revisa las casillas en rojo. Respuestas correctas: ' + completarItems.map(function(it) { return '"' + it.respuesta + '"'; }).join(', ') + '.';
+  }
+  document.getElementById('completarScore').textContent = '✔ ' + aciertos + ' / ' + completarItems.length + ' correctas';
+}
+
+function reiniciarCompletar() {
+  renderCompletar();
+  document.getElementById('completarFeedback').style.display = 'none';
+  document.getElementById('completarScore').textContent = '';
+}
+
+renderCompletar();
+
+// ──────────────────────────────────────
+// ACTIVIDAD 6 · MEMORIA
+// ──────────────────────────────────────
+const memoriaPares = [
+  { concepto: 'Barrera Física', def: 'Interferencias del entorno o medios tecnológicos que obstaculizan el intercambio comunicacional.' },
+  { concepto: 'Barrera Semántica', def: 'Uso de lenguaje cuyo significado no es compartido por emisor y receptor, incluyendo tecnicismos o lenguaje androcentrista.' },
+  { concepto: 'Barrera Psicosocial', def: 'Obstáculos invisibles arraigados en sesgos y estereotipos que median la interpretación del mensaje según quién habla.' },
+  { concepto: 'Parafraseo', def: 'Técnica de escucha activa que confirma que el mensaje decodificado coincide con lo que la persona emisora intentó transmitir.' },
+  { concepto: 'Autoridad Comunicacional', def: 'Legitimidad y reconocimiento de la palabra basado en la asertividad, que permite expresar ideas de forma estructurada y firme.' },
+  { concepto: 'Invisibilización', def: 'Sesgo por el que una idea propuesta por una persona subordinada no es reconocida hasta que alguien con mayor jerarquía la repite.' }
+];
+
+let memoriaFlipped = [];
+let memoriaMatched = [];
+let memoriaBlocked = false;
+let memoriaIntentos = 0;
+
+function iniciarMemoria() {
+  memoriaFlipped = [];
+  memoriaMatched = [];
+  memoriaBlocked = false;
+  memoriaIntentos = 0;
+  const cards = [];
+  memoriaPares.forEach(function(par, i) {
+    cards.push({ id: 'C' + i, tipo: 'concepto', texto: par.concepto, pareja: 'D' + i });
+    cards.push({ id: 'D' + i, tipo: 'def', texto: par.def, pareja: 'C' + i });
+  });
+  const shuffled = shuffle(cards);
+  const grid = document.getElementById('memoriaGrid');
+  grid.innerHTML = '';
+  shuffled.forEach(function(card) {
+    const el = document.createElement('div');
+    el.className = 'mem-card';
+    el.id = 'memCard_' + card.id;
+    el.dataset.id = card.id;
+    el.dataset.pareja = card.pareja;
+    el.innerHTML = '<div class="mem-front">?</div><div class="mem-back">' + card.texto + '</div>';
+    el.addEventListener('click', function() { voltearMemoria(card.id); });
+    grid.appendChild(el);
+  });
+  document.getElementById('memoriaStats').textContent = 'Encuentra los 6 pares: concepto ↔ definición. Intentos: 0';
+}
+
+function voltearMemoria(id) {
+  if (memoriaBlocked) return;
+  if (memoriaFlipped.includes(id)) return;
+  if (memoriaMatched.includes(id)) return;
+  const el = document.getElementById('memCard_' + id);
+  el.classList.add('flipped');
+  memoriaFlipped.push(id);
+  if (memoriaFlipped.length === 2) {
+    memoriaIntentos++;
+    memoriaBlocked = true;
+    const id1 = memoriaFlipped[0];
+    const id2 = memoriaFlipped[1];
+    const el1 = document.getElementById('memCard_' + id1);
+    const pareja1 = el1.dataset.pareja;
+    if (pareja1 === id2) {
+      memoriaMatched.push(id1, id2);
+      el1.classList.add('matched');
+      document.getElementById('memCard_' + id2).classList.add('matched');
+      memoriaFlipped = [];
+      memoriaBlocked = false;
+      const stats = document.getElementById('memoriaStats');
+      if (memoriaMatched.length === memoriaPares.length * 2) {
+        stats.innerHTML = '🎉 ¡Completaste el juego en <strong>' + memoriaIntentos + ' intentos</strong>!';
+      } else {
+        stats.textContent = 'Pares encontrados: ' + (memoriaMatched.length / 2) + ' / ' + memoriaPares.length + ' | Intentos: ' + memoriaIntentos;
+      }
+    } else {
+      setTimeout(function() {
+        document.getElementById('memCard_' + id1).classList.remove('flipped');
+        document.getElementById('memCard_' + id2).classList.remove('flipped');
+        memoriaFlipped = [];
+        memoriaBlocked = false;
+        document.getElementById('memoriaStats').textContent = 'Pares encontrados: ' + (memoriaMatched.length / 2) + ' / ' + memoriaPares.length + ' | Intentos: ' + memoriaIntentos;
+      }, 900);
+    }
+  }
+}
+
+iniciarMemoria();
+
+// ──────────────────────────────────────
+// ACTIVIDAD 7 · ORDENAR PASOS
+// ──────────────────────────────────────
+const pasosCorrectos = [
+  '1. APERTURA: Captar la atención del público y establecer el propósito de la presentación.',
+  '2. DESARROLLO: Argumentar con claridad, usando evidencia y estructura lógica.',
+  '3. CIERRE: Sintetizar los puntos clave y proyectar el mensaje final con llamado a la acción.',
+  '4. DIÁLOGO: Gestionar la interacción, respetar turnos de habla y acoger ideas divergentes.',
+  '5. RETROALIMENTACIÓN: Validar al interlocutor/a y asegurar la comprensión mutua.'
+];
+
+let pasosActuales = [];
+let draggingPaso = null;
+
+function initPasos() {
+  pasosActuales = shuffle([...pasosCorrectos]);
+  renderPasos();
+  document.getElementById('pasosFeedback').style.display = 'none';
+}
+
+function renderPasos() {
+  const container = document.getElementById('pasosContainer');
+  container.innerHTML = '';
+  pasosActuales.forEach(function(paso, i) {
+    const el = document.createElement('div');
+    el.className = 'paso-item';
+    el.draggable = true;
+    el.dataset.index = i;
+    el.innerHTML = '<span class="paso-handle">⠿</span><span class="paso-num">' + (i + 1) + '</span><span>' + paso.replace(/^\d+\. /, '') + '</span>';
+    el.addEventListener('dragstart', function() {
+      draggingPaso = i;
+      el.classList.add('dragging-step');
+    });
+    el.addEventListener('dragend', function() { el.classList.remove('dragging-step'); });
+    el.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      el.classList.add('drag-over-step');
+    });
+    el.addEventListener('dragleave', function() { el.classList.remove('drag-over-step'); });
+    el.addEventListener('drop', function(e) {
+      e.preventDefault();
+      el.classList.remove('drag-over-step');
+      if (draggingPaso !== null && draggingPaso !== i) {
+        const temp = pasosActuales[draggingPaso];
+        pasosActuales.splice(draggingPaso, 1);
+        pasosActuales.splice(i, 0, temp);
+        renderPasos();
+      }
+    });
+    container.appendChild(el);
+  });
+}
+
+function corregirPasos() {
+  let aciertos = 0;
+  pasosActuales.forEach(function(paso, i) {
+    const items = document.querySelectorAll('.paso-item');
+    if (paso === pasosCorrectos[i]) {
+      aciertos++;
+      items[i].classList.add('correcto-step');
+      items[i].classList.remove('incorrecto-step');
+    } else {
+      items[i].classList.add('incorrecto-step');
+      items[i].classList.remove('correcto-step');
+    }
+  });
+  const fb = document.getElementById('pasosFeedback');
+  fb.style.display = 'block';
+  if (aciertos === pasosCorrectos.length) {
+    fb.className = 'feedback correcto';
+    fb.textContent = '✓ ¡Correcto! El orden refleja la estructura completa de la comunicación oral profesional: desde la apertura hasta la retroalimentación.';
+  } else {
+    fb.className = 'feedback incorrecto';
+    fb.textContent = '✗ Revisa el orden. La secuencia correcta es: (1) Apertura → (2) Desarrollo → (3) Cierre → (4) Diálogo → (5) Retroalimentación.';
+  }
+}
+
+function reiniciarPasos() {
+  initPasos();
+  document.querySelectorAll('.paso-item').forEach(function(el) {
+    el.classList.remove('correcto-step', 'incorrecto-step');
+  });
+}
+
+initPasos();
+
+// ──────────────────────────────────────
+// ACTIVIDAD 8 · AHORCADO
+// ──────────────────────────────────────
+const ahorcadoTerminos = [
+  { palabra: 'EMPATIA', pista: 'Capacidad de situarse en el lugar de la otra persona y comprender su punto de vista, historia y sentimientos.' },
+  { palabra: 'ASERTIVIDAD', pista: 'Comportamiento comunicacional entre la pasividad y la agresividad, vinculado a la autoestima y al respeto propio.' },
+  { palabra: 'PARAFRASEO', pista: 'Técnica de escucha activa que confirma la comprensión del mensaje sin imponer nuestra propia visión.' },
+  { palabra: 'SEMANTICA', pista: 'Tipo de barrera comunicacional relacionada con el uso del código o lenguaje y la falta de significado compartido.' },
+  { palabra: 'DIALOGO', pista: 'Acto comunicativo recíproco que requiere interés compartido, disposición para expresar posiciones y respeto por las diferencias.' },
+  { palabra: 'AGENCIA', pista: 'Concepto que describe la capacidad de usar herramientas comunicacionales con perspectiva crítica para desafiar barreras y sesgos.' }
+];
+
+const ahorcadoPartes = ['ah-cabeza', 'ah-cuerpo', 'ah-brazo-i', 'ah-brazo-d', 'ah-pierna-i', 'ah-pierna-d'];
+let ahorcadoActual = {};
+
+function nuevaWordAhorcado() {
+  const t = ahorcadoTerminos[Math.floor(Math.random() * ahorcadoTerminos.length)];
+  ahorcadoActual = {
+    palabra: t.palabra,
+    pista: t.pista,
+    adivinadas: [],
+    errores: 0,
+    terminado: false
+  };
+  // Reset dibujo
+  ahorcadoPartes.forEach(function(p) { document.getElementById(p).style.display = 'none'; });
+  document.getElementById('ahorcadoMsg').textContent = '';
+  document.getElementById('ahorcadoMsg').style.color = '';
+  renderAhorcado();
+}
+
+function renderAhorcado() {
+  const a = ahorcadoActual;
+  document.getElementById('ahorcadoPista').textContent = '💡 ' + a.pista;
+  // Letras
+  const letrasEl = document.getElementById('ahorcadoLetras');
+  letrasEl.innerHTML = a.palabra.split('').map(function(l) {
+    return '<div class="letra-box">' + (a.adivinadas.includes(l) ? l : '') + '</div>';
+  }).join('');
+  // Errores
+  document.getElementById('ahorcadoErrores').textContent = 'Errores: ' + a.errores + ' / 6';
+  // Teclado
+  const teclado = document.getElementById('ahorcadoTeclado');
+  teclado.innerHTML = '';
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(letra) {
+    const btn = document.createElement('button');
+    btn.className = 'tecla';
+    btn.textContent = letra;
+    const esAdivinada = a.adivinadas.includes(letra);
+    const esFallada = !a.palabra.includes(letra) && esAdivinada;
+    if (esAdivinada && a.palabra.includes(letra)) btn.classList.add('acertada');
+    if (!a.palabra.includes(letra) && a.adivinadas.includes(letra)) btn.classList.add('fallada');
+    if (a.adivinadas.includes(letra) || a.terminado) btn.disabled = true;
+    btn.onclick = function() { presionarTecla(letra); };
+    teclado.appendChild(btn);
+  });
+}
+
+function presionarTecla(letra) {
+  const a = ahorcadoActual;
+  if (a.terminado || a.adivinadas.includes(letra)) return;
+  a.adivinadas.push(letra);
+  if (!a.palabra.includes(letra)) {
+    a.errores++;
+    if (a.errores <= 6) {
+      document.getElementById(ahorcadoPartes[a.errores - 1]).style.display = 'block';
+    }
+  }
+  const gano = a.palabra.split('').every(function(l) { return a.adivinadas.includes(l); });
+  const perdio = a.errores >= 6;
+  if (gano) {
+    a.terminado = true;
+    const msg = document.getElementById('ahorcadoMsg');
+    msg.textContent = '🎉 ¡Correcto! La palabra era "' + a.palabra + '"';
+    msg.style.color = 'var(--verde-principal)';
+  } else if (perdio) {
+    a.terminado = true;
+    const msg = document.getElementById('ahorcadoMsg');
+    msg.textContent = '😞 La palabra era "' + a.palabra + '". ¡Intenta con otro término!';
+    msg.style.color = '#C62828';
+    // Revelar palabra
+    a.palabra.split('').forEach(function(l) { if (!a.adivinadas.includes(l)) a.adivinadas.push(l); });
+  }
+  renderAhorcado();
+}
+
+nuevaWordAhorcado();
+
+// ──────────────────────────────────────
+// ACTIVIDAD 9 · QUIZ CONTRARRELOJ
+// ──────────────────────────────────────
+const quizPreguntas = [
+  {
+    pregunta: '¿Cuál es el concepto que describe la capacidad de utilizar herramientas comunicacionales con perspectiva crítica para desafiar barreras y sesgos en entornos laborales?',
+    opciones: ['Autoridad comunicacional', 'Agencia comunicacional', 'Competencia discursiva', 'Inteligencia emocional'],
+    correcta: 1
+  },
+  {
+    pregunta: 'Según el contenido de la semana, ¿cuál es el primer paso para derribar las barreras comunicacionales?',
+    opciones: ['Hablar más que escuchar', 'La autocrítica y la escucha activa', 'Usar lenguaje técnico preciso', 'Ignorar los sesgos propios'],
+    correcta: 1
+  },
+  {
+    pregunta: '¿Qué componentes conforman la técnica ECS de comunicación asertiva?',
+    opciones: ['Escucha, Comprensión, Síntesis', 'Emisor, Canal, Señal', 'Emoción, Causa, Solución', 'Empatía, Claridad, Seguridad'],
+    correcta: 2
+  },
+  {
+    pregunta: 'En la escucha activa, validar la emoción de quien habla significa:',
+    opciones: ['Estar de acuerdo con lo que la persona siente', 'Reconocer que el sentimiento de la otra persona es real y digno de respeto', 'Ignorar las emociones y centrarse en los hechos', 'Corregir inmediatamente los errores emocionales'],
+    correcta: 1
+  },
+  {
+    pregunta: '¿Cuál de las siguientes situaciones corresponde a una barrera psicosocial de la comunicación?',
+    opciones: ['Un micrófono que genera ruido durante una videollamada', 'El uso de tecnicismos jurídicos sin explicación en una capacitación', 'Una idea propuesta por una profesional joven es ignorada hasta que un ejecutivo varón la repite', 'La inestabilidad del internet impide la participación de colaboradores remotos'],
+    correcta: 2
+  }
+];
+
+let quizEstado = { preguntaActual: 0, puntaje: 0, timer: null, tiempoRestante: 20, respondida: false };
+
+function iniciarQuiz() {
+  quizEstado = { preguntaActual: 0, puntaje: 0, timer: null, tiempoRestante: 20, respondida: false };
+  mostrarPreguntaQuiz();
+}
+
+function mostrarPreguntaQuiz() {
+  const q = quizPreguntas[quizEstado.preguntaActual];
+  const body = document.getElementById('quizBody');
+  body.innerHTML =
+    '<div class="quiz-header-row">' +
+      '<span class="quiz-progress">Pregunta ' + (quizEstado.preguntaActual + 1) + ' / ' + quizPreguntas.length + '</span>' +
+      '<span id="quizTimerNum" style="font-family:\'Syne\',sans-serif;font-weight:700;color:var(--verde-oscuro);">⏱ 20s</span>' +
+    '</div>' +
+    '<div class="quiz-timer-bar"><div class="quiz-timer-fill" id="quizTimerFill" style="width:100%;"></div></div>' +
+    '<p class="quiz-question">' + q.pregunta + '</p>' +
+    '<div class="quiz-options" id="quizOptions">' +
+      q.opciones.map(function(op, i) {
+        return '<button class="quiz-opt" id="qOpt' + i + '" onclick="responderQuiz(' + i + ')">' + op + '</button>';
+      }).join('') +
+    '</div>';
+
+  quizEstado.tiempoRestante = 20;
+  quizEstado.respondida = false;
+  clearInterval(quizEstado.timer);
+  quizEstado.timer = setInterval(tickQuiz, 1000);
+}
+
+function tickQuiz() {
+  quizEstado.tiempoRestante--;
+  const fill = document.getElementById('quizTimerFill');
+  const num = document.getElementById('quizTimerNum');
+  if (!fill) return;
+  const pct = (quizEstado.tiempoRestante / 20) * 100;
+  fill.style.width = pct + '%';
+  if (quizEstado.tiempoRestante <= 7) fill.classList.add('urgent');
+  if (num) num.textContent = '⏱ ' + quizEstado.tiempoRestante + 's';
+  if (quizEstado.tiempoRestante <= 0) {
+    clearInterval(quizEstado.timer);
+    if (!quizEstado.respondida) {
+      responderQuiz(-1); // tiempo agotado
+    }
+  }
+}
+
+function responderQuiz(opcion) {
+  if (quizEstado.respondida) return;
+  quizEstado.respondida = true;
+  clearInterval(quizEstado.timer);
+  const q = quizPreguntas[quizEstado.preguntaActual];
+  for (let i = 0; i < q.opciones.length; i++) {
+    const btn = document.getElementById('qOpt' + i);
+    if (btn) {
+      btn.disabled = true;
+      if (i === q.correcta) btn.classList.add('correcto');
+      else if (i === opcion) btn.classList.add('incorrecto');
+    }
+  }
+  if (opcion === q.correcta) quizEstado.puntaje++;
+  setTimeout(function() {
+    quizEstado.preguntaActual++;
+    if (quizEstado.preguntaActual < quizPreguntas.length) {
+      mostrarPreguntaQuiz();
+    } else {
+      mostrarResultadosQuiz();
+    }
+  }, 1200);
+}
+
+function mostrarResultadosQuiz() {
+  const pct = Math.round((quizEstado.puntaje / quizPreguntas.length) * 100);
+  let msg = pct >= 80 ? '🏆 ¡Excelente dominio de los fundamentos de la comunicación!' :
+            pct >= 60 ? '👍 Buen resultado. Revisa los conceptos donde tuviste dificultades.' :
+            '📚 Repasa los contenidos de la semana y vuelve a intentarlo.';
+  document.getElementById('quizBody').innerHTML =
+    '<div class="quiz-score-final">' +
+      '<span class="big-num">' + quizEstado.puntaje + '/' + quizPreguntas.length + '</span>' +
+      '<p>' + msg + '</p>' +
+      '<button class="btn btn-primary" onclick="iniciarQuiz()">🔄 Intentar de nuevo</button>' +
+    '</div>';
+}
+
+// ──────────────────────────────────────
+// NAV ACTIVE STATE ON SCROLL
+// ──────────────────────────────────────
+const actIds = ['act1','act2','act3','act4','act5','act6','act7','act8','act9'];
+const navBtns = document.querySelectorAll('.nav-btn');
+
+window.addEventListener('scroll', function() {
+  let current = 'act1';
+  actIds.forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 160) current = id;
+  });
+  navBtns.forEach(function(btn, i) {
+    btn.classList.toggle('active', actIds[i] === current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
